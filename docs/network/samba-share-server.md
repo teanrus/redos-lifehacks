@@ -1,10 +1,10 @@
 # Инструкция по установке и настройке Samba в РЕД ОС
 
 [![OS](https://img.shields.io/badge/OS-RED_OS-E31E24?style=for-the-badge)](https://redos.ru/)
-[![Compatibility](https://img.shields.io/badge/Совместимость-Astra_Linux_SE_%7C_Windows_10/11-0078D6?style=for-the-badge)]
-[![Service](https://img.shields.io/badge/Сервис-Samba_SMB/CIFS-green?style=for-the-badge)]
-[![Security](https://img.shields.io/badge/Безопасность-SELinux_%2B_Firewalld-orange?style=for-the-badge)]
-[![Access](https://img.shields.io/badge/Доступ-Публичный_%26_Приватный-purple?style=for-the-badge)]
+![Compatibility](https://img.shields.io/badge/Совместимость-Astra_Linux_SE_%7C_Windows_10/11-0078D6?style=for-the-badge)
+![Service](https://img.shields.io/badge/Сервис-Samba_SMB/CIFS-green?style=for-the-badge)
+![Security](https://img.shields.io/badge/Безопасность-SELinux_%2B_Firewalld-orange?style=for-the-badge)
+![Access](https://img.shields.io/badge/Доступ-Публичный_%26_Приватный-purple?style=for-the-badge)
 
 Инструкция по настройке файлового сервера Samba с публичным и приватным доступом, с учётом особенностей РЕД ОС (SELinux, firewalld).
 
