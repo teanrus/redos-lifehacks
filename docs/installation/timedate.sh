@@ -71,10 +71,14 @@ confirm_action() {
 
 # Функция для проверки успешности выполнения
 check_success() {
-    if [ $? -eq 0 ]; then
-        echo -e "${GREEN}✓ $1 успешно выполнено${NC}"
+    local status=$?
+    local action=$1
+    local success_message=$2
+
+    if [ "$status" -eq 0 ]; then
+        echo -e "${GREEN}✓ $success_message${NC}"
     else
-        echo -e "${RED}✗ Ошибка при выполнении: $1${NC}"
+        echo -e "${RED}✗ Ошибка при выполнении: $action${NC}"
         exit 1
     fi
 }
@@ -147,7 +151,10 @@ set_timezone() {
     
     echo -e "${BLUE}[2/6] Установка часового пояса: ${tz_name}${NC}"
     timedatectl set-timezone "$timezone"
-    check_success "Часовой пояс"
+    check_success "Часовой пояс" "Часовой пояс успешно установлен"
+
+    timedatectl set-local-rtc 0
+    check_success "Настройка аппаратных часов на UTC" "Аппаратные часы настроены на UTC"
     echo ""
 }
 
@@ -156,7 +163,7 @@ disable_ntp() {
     echo -e "${BLUE}[3/6] Отключение текущей синхронизации NTP...${NC}"
     timedatectl set-ntp false
     sleep 1
-    check_success "Отключение NTP"
+    check_success "Отключение NTP" "Синхронизация NTP успешно отключена"
     echo ""
 }
 
@@ -164,11 +171,11 @@ disable_ntp() {
 install_chrony() {
     echo -e "${BLUE}[4/6] Установка chrony...${NC}"
     dnf install -y chrony > /dev/null 2>&1
-    check_success "Установка chrony"
+    check_success "Установка chrony" "chrony успешно установлен"
 
     # Резервная копия конфигурации
     cp /etc/chrony.conf "/etc/chrony.conf.backup.$(date +%Y%m%d_%H%M%S)"
-    check_success "Резервная копия /etc/chrony.conf"
+    check_success "Резервная копия /etc/chrony.conf" "Резервная копия /etc/chrony.conf успешно создана"
 
     # Настройка серверов времени
     echo -e "${BLUE}[5/6] Настройка серверов времени...${NC}"
@@ -208,7 +215,7 @@ start_chronyd() {
     echo -e "${BLUE}[6/6] Запуск службы chronyd...${NC}"
     systemctl enable chronyd
     systemctl restart chronyd
-    check_success "Запуск chronyd"
+    check_success "Запуск chronyd" "Служба chronyd успешно запущена"
     echo ""
 }
 
@@ -273,7 +280,8 @@ main() {
     
     # Включение NTP через timedatectl
     timedatectl set-ntp true
-    
+    check_success "Включение NTP" "Синхронизация NTP успешно включена"
+
     wait_for_sync
     print_status
 }
